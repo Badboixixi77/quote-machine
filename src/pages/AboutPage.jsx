@@ -35,7 +35,7 @@ const categoryStats = categories
   }))
   .sort((a, b) => b.count - a.count)
 
-const totalQuotes = quotes.length
+const maxCount = Math.max(...categoryStats.map(c => c.count))
 
 /* ─────────────────────────────────────────────
    Sub-components
@@ -283,9 +283,9 @@ export default function AboutPage() {
 
         {/* Stats row */}
         <div className="grid grid-cols-3 gap-3 mb-8">
-          <StatBadge value={totalQuotes} label="Quotes" />
+          <StatBadge value="∞" label="Quotes" />
           <StatBadge value={categories.length - 1} label="Categories" />
-          <StatBadge value="∞" label="From API" />
+          <StatBadge value="Live" label="From API" />
         </div>
 
         {/* Feature cards */}
