@@ -13,16 +13,9 @@ const categoryEmoji = {
 
 export default function CategoryFilter({ activeCategory, onChange }) {
   return (
-    /* Horizontal scroll on mobile, wrap on larger screens */
     <div className="w-full max-w-3xl mx-auto mb-6 sm:mb-10">
-      <div className="
-        flex gap-2
-        overflow-x-auto sm:flex-wrap sm:justify-center
-        px-3 sm:px-2
-        pb-2 sm:pb-0
-        scrollbar-hide
-        snap-x snap-mandatory sm:snap-none
-      ">
+      <div className="flex gap-2 overflow-x-auto sm:flex-wrap sm:justify-center
+        px-3 sm:px-2 pb-2 sm:pb-0 scrollbar-hide snap-x snap-mandatory sm:snap-none">
         {categories.map((cat, i) => {
           const active = activeCategory === cat
           return (
@@ -36,14 +29,13 @@ export default function CategoryFilter({ activeCategory, onChange }) {
               className={[
                 'relative flex-shrink-0 snap-start',
                 'flex items-center gap-1.5',
-                'px-3.5 sm:px-4 py-2 sm:py-2 rounded-2xl',
+                'px-3.5 sm:px-4 py-2 rounded-2xl',
                 'text-[11px] sm:text-xs font-bold uppercase tracking-widest',
-                'transition-all duration-200 select-none',
-                /* min touch target */
+                'transition-colors duration-200 select-none',
                 'min-h-[36px] min-w-[64px] justify-center',
                 active
-                  ? 'text-white shadow-lg'
-                  : 'text-gray-500 active:text-gray-200 bg-white/[0.04] border border-white/[0.07]',
+                  ? 'text-white dark:text-white shadow-lg'
+                  : 'text-gray-500 dark:text-gray-500 hover:text-gray-800 dark:hover:text-gray-200 bg-gray-100 dark:bg-white/[0.04] border border-gray-200 dark:border-white/[0.07]',
               ].join(' ')}
             >
               {active && (
@@ -51,9 +43,9 @@ export default function CategoryFilter({ activeCategory, onChange }) {
                   layoutId="activeCat"
                   className="absolute inset-0 rounded-2xl"
                   style={{
-                    background: 'linear-gradient(135deg, rgba(139,92,246,0.5), rgba(236,72,153,0.4))',
-                    border: '1px solid rgba(255,255,255,0.15)',
-                    boxShadow: '0 4px 20px rgba(139,92,246,0.3)',
+                    background: 'linear-gradient(135deg, rgba(139,92,246,0.85), rgba(236,72,153,0.75))',
+                    border: '1px solid rgba(255,255,255,0.2)',
+                    boxShadow: '0 4px 20px rgba(139,92,246,0.35)',
                   }}
                   transition={{ type: 'spring', stiffness: 400, damping: 32 }}
                 />
