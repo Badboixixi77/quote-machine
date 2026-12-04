@@ -82,13 +82,17 @@ html:not(.dark) .card-shine::after {
 /* ── Tap targets ── */
 button, a { -webkit-tap-highlight-color: transparent; }
 
-/* ── Theme transition — smooth bg/color changes ── */
-*, *::before, *::after {
-  transition-property: background-color, border-color, color, box-shadow;
-  transition-duration: 300ms;
+/* ── Theme transition — only bg/border/color, never transform or opacity ── */
+.noise, .noise * {
+  transition-property: background-color, border-color, color;
+  transition-duration: 200ms;
   transition-timing-function: ease;
 }
-/* But NOT layout/transform/opacity — that breaks animations */
-.animate-mesh, .animate-float, [data-framer-component-type] {
+/* Exclude everything that animates via Framer Motion or CSS keyframes */
+.animate-mesh,
+.animate-float,
+[style*="transform"],
+[style*="opacity"],
+[style*="filter"] {
   transition: none !important;
 }

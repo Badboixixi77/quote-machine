@@ -110,13 +110,13 @@ export default function Layout({ children, theme, onToggleTheme }) {
       {/* ── Main content ── */}
       <main className="relative z-10 flex-1 flex flex-col items-center justify-center
         px-3 sm:px-6 lg:px-8 pb-20 sm:pb-16 pt-2 sm:pt-4 w-full">
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="sync">
           <motion.div
             key={location.pathname}
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18, ease: 'easeOut' }}
             className="w-full max-w-5xl mx-auto flex flex-col items-center"
           >
             {children}
@@ -127,7 +127,7 @@ export default function Layout({ children, theme, onToggleTheme }) {
       {/* ── Bottom tab bar (mobile only) ── */}
       <div className="fixed bottom-0 inset-x-0 z-30 sm:hidden
         border-t border-gray-200 dark:border-white/[0.08]
-        bg-white/90 dark:bg-[rgba(7,8,15,0.9)] backdrop-blur-2xl">
+        bg-white/90 dark:bg-[rgba(7,8,15,0.92)] backdrop-blur-lg">
         <div className="flex items-stretch h-16 max-w-sm mx-auto">
           {navItems.map(({ path, label, icon: Icon }) => {
             const active = location.pathname === path

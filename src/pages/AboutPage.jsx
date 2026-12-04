@@ -224,7 +224,7 @@ export default function AboutPage() {
 
       {/* ── Hero card ── */}
       <div className="card-shine relative rounded-2xl sm:rounded-3xl p-6 sm:p-10
-        bg-white/90 dark:bg-white/[0.045] backdrop-blur-2xl
+        bg-white/90 dark:bg-white/[0.045] backdrop-blur-md
         border border-gray-200/80 dark:border-white/[0.08]
         shadow-[0_8px_32px_rgba(0,0,0,0.08)] dark:shadow-[0_24px_64px_rgba(0,0,0,0.5)]">
 
@@ -318,7 +318,7 @@ export default function AboutPage() {
 
       {/* ── Quote library breakdown ── */}
       <div className="rounded-2xl sm:rounded-3xl p-6 sm:p-8
-        bg-white/90 dark:bg-white/[0.045] backdrop-blur-2xl
+        bg-white/90 dark:bg-white/[0.045] backdrop-blur-md
         border border-gray-200/80 dark:border-white/[0.08]
         shadow-[0_4px_16px_rgba(0,0,0,0.06)] dark:shadow-none">
 
@@ -339,7 +339,7 @@ export default function AboutPage() {
 
       {/* ── Tech stack (clickable) ── */}
       <div className="rounded-2xl sm:rounded-3xl p-6 sm:p-8
-        bg-white/90 dark:bg-white/[0.045] backdrop-blur-2xl
+        bg-white/90 dark:bg-white/[0.045] backdrop-blur-md
         border border-gray-200/80 dark:border-white/[0.08]
         shadow-[0_4px_16px_rgba(0,0,0,0.06)] dark:shadow-none">
 
@@ -403,7 +403,7 @@ export default function AboutPage() {
 
       {/* ── Contact / Feedback form ── */}
       <div className="rounded-2xl sm:rounded-3xl p-6 sm:p-8
-        bg-white/90 dark:bg-white/[0.045] backdrop-blur-2xl
+        bg-white/90 dark:bg-white/[0.045] backdrop-blur-md
         border border-gray-200/80 dark:border-white/[0.08]
         shadow-[0_4px_16px_rgba(0,0,0,0.06)] dark:shadow-none">
 

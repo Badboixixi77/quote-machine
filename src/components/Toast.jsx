@@ -15,7 +15,7 @@ export default function Toast({ toast, onClose }) {
             bottom-[calc(4rem+env(safe-area-inset-bottom)+8px)] sm:bottom-8
             left-4 right-4 sm:left-auto sm:right-auto sm:left-1/2 sm:-translate-x-1/2
             flex items-center gap-3 pl-4 pr-3 py-3.5 rounded-2xl
-            shadow-2xl backdrop-blur-2xl
+            shadow-2xl backdrop-blur-md
             text-sm font-semibold sm:whitespace-nowrap
             bg-gray-900 dark:bg-gray-900
             border border-gray-700 dark:border-white/10

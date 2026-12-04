@@ -1,12 +1,15 @@
+import { lazy, Suspense } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Layout from './components/Layout'
 import Toast from './components/Toast'
 import HomePage from './pages/HomePage'
-import FavoritesPage from './pages/FavoritesPage'
-import AboutPage from './pages/AboutPage'
 import { useTheme } from './hooks/useTheme'
 import { useFavorites } from './hooks/useFavorites'
 import { useToast } from './hooks/useToast'
+
+// Lazy-load secondary pages — they won't be bundled into the initial JS chunk
+const FavoritesPage = lazy(() => import('./pages/FavoritesPage'))
+const AboutPage     = lazy(() => import('./pages/AboutPage'))
 
 function AppContent() {
   const { theme, toggleTheme } = useTheme()
@@ -34,17 +37,34 @@ function AppContent() {
         <Route
           path="/favorites"
           element={
-            <FavoritesPage
-              favorites={favorites}
-              onRemove={removeFavorite}
-              showToast={showToast}
-            />
+            <Suspense fallback={<PageLoader />}>
+              <FavoritesPage
+                favorites={favorites}
+                onRemove={removeFavorite}
+                showToast={showToast}
+              />
+            </Suspense>
           }
         />
-        <Route path="/about" element={<AboutPage />} />
+        <Route
+          path="/about"
+          element={
+            <Suspense fallback={<PageLoader />}>
+              <AboutPage />
+            </Suspense>
+          }
+        />
       </Routes>
       <Toast toast={toast} onClose={hideToast} />
     </Layout>
+  )
+}
+
+function PageLoader() {
+  return (
+    <div className="flex items-center justify-center py-24">
+      <div className="w-8 h-8 rounded-full border-2 border-violet-500/30 border-t-violet-500 animate-spin" />
+    </div>
   )
 }
 

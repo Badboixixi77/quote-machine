@@ -34,7 +34,7 @@ export default function QuoteCard({ quote, color }) {
         className="card-shine relative rounded-2xl sm:rounded-3xl
           p-6 sm:p-10 md:p-14 text-center
           bg-white/80 dark:bg-white/[0.045]
-          backdrop-blur-2xl
+          backdrop-blur-md
           border border-gray-200/80 dark:border-white/[0.08]
           shadow-[0_8px_32px_rgba(0,0,0,0.08)] dark:shadow-[0_16px_48px_rgba(0,0,0,0.5)]"
         layout

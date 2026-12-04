@@ -57,7 +57,7 @@ export default function FavoritesPage({ favorites, onRemove, showToast }) {
               transition={{ duration: 0.28, delay: i * 0.03 }}
               className="group relative card-shine rounded-2xl p-5 sm:p-7
                 bg-white/90 dark:bg-white/[0.045]
-                backdrop-blur-xl
+                backdrop-blur-sm
                 border border-gray-200/80 dark:border-white/[0.08]
                 shadow-[0_2px_16px_rgba(0,0,0,0.06)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.3)]
                 hover:border-gray-300 dark:hover:border-white/15
